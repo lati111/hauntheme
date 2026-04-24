@@ -1,0 +1,8 @@
+[project]
+name = "Hauntheme"
+
+[tool.pyside6-project]
+files = [
+    "src/main",
+    "src/windows/home.py"
+    ]

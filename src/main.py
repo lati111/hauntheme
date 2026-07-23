@@ -22,13 +22,17 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.download_page) # index 3
 
         self.home_page.go_play.connect(lambda: self.stack.setCurrentIndex(1))
-        self.home_page.go_library.connect(lambda: self.stack.setCurrentIndex(2))
+        self.home_page.go_library.connect(lambda: self.openLibrary())
         self.home_page.go_download.connect(lambda: self.stack.setCurrentIndex(3))
 
         self.play_page.go_home.connect(lambda: self.stack.setCurrentIndex(0))
         self.library_page.go_home.connect(lambda: self.stack.setCurrentIndex(0))
         self.download_page.go_home.connect(lambda: self.stack.setCurrentIndex(0))
 
+    def openLibrary(self):
+        print("opening library page")
+        self.stack.setCurrentIndex(2)
+        self.library_page.init()
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

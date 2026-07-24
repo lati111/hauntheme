@@ -1,5 +1,9 @@
+from typing import TYPE_CHECKING
 from PySide6.QtWidgets import QStackedWidget
 from windows import home_window, play_window, library_window, download_window, playlist_window
+
+if TYPE_CHECKING:
+    from models.playlist import Playlist
 
 class Navigator:
     def __init__(self, stack: QStackedWidget):
@@ -38,5 +42,6 @@ class Navigator:
         self.stack.setCurrentIndex(self.library_page.index)
         self.library_page.init()
 
-    def openLibraryPlaylist(self):
+    def openLibraryPlaylist(self, playlist: "Playlist"):
         self.stack.setCurrentIndex(self.playlist_page.index)
+        self.playlist_page.init(playlist)

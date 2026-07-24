@@ -58,4 +58,4 @@ class Page(window.Window):
             self.table.setCellWidget(i, 4, openBtn)
 
     def openPlaylist(self, playlist):
-        self.navigator.openLibraryPlaylist()
+        self.navigator.openLibraryPlaylist(playlist)

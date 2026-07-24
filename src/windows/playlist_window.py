@@ -17,11 +17,9 @@ class Page(window.Window):
 
     def init(self, playlist):
         self.playlist = playlist
-        
-        self.title.setText(playlist.title) # Set title
+        self.title.setText(playlist.name) # Set title
 
-
-        #self.renderPlaylists()
+        self.renderSongs()
 
     def createSongTable(self):
         # Create playlist table
@@ -33,33 +31,26 @@ class Page(window.Window):
         table.verticalHeader().setVisible(False)
 
         # Set table headers
-        table.setColumnCount(5)
-        table.setHorizontalHeaderLabels(["ID", "Name", "Description", "Tags", ""])
+        table.setColumnCount(6)
+        table.setHorizontalHeaderLabels(["ID", "File", "Title", "Artist", "Album", "Duration"])
         table.setColumnWidth(0, 0)
-        table.setColumnWidth(1, 160)
-        table.setColumnWidth(2, 400)
+        table.setColumnWidth(1, 0)
+        table.setColumnWidth(2, 200)
+        table.setColumnWidth(3, 120)
+        table.setColumnWidth(4, 120)
+        table.setColumnWidth(5, 60)
 
         self.layout.addWidget(table)
         self.table = table
 
-    def renderPlaylists(self):
-        playlists = self.db.getPlaylists()
-        self.table.setRowCount(len(playlists))
+    def renderSongs(self):
+        songs = self.db.getSongsFromPlaylist(self.playlist.id)
+        self.table.setRowCount(len(songs))
 
-        for i, playlist in enumerate(playlists):
-            name = QTableWidgetItem(playlist.name)
-            self.table.setItem(i, 0, name)
-
-            name = QTableWidgetItem(playlist.name)
-            self.table.setItem(i, 1, name)
-
-            description = QTableWidgetItem(playlist.description)
-            self.table.setItem(i, 2, description)
-
-            tags = QTableWidgetItem(playlist.tags)
-            self.table.setItem(i, 3, tags)
-
-            openBtn = QPushButton("Open")
-            openBtn.setMaximumSize(80, 30)
-            openBtn.clicked.connect(lambda: print("test"))
-            self.table.setCellWidget(i, 4, openBtn)
+        for i, song in enumerate(songs):
+            self.table.setItem(i, 0, QTableWidgetItem(song.id))
+            self.table.setItem(i, 1, QTableWidgetItem(song.file))
+            self.table.setItem(i, 2, QTableWidgetItem(song.title))
+            self.table.setItem(i, 3, QTableWidgetItem(song.artist))
+            self.table.setItem(i, 4, QTableWidgetItem(song.album))
+            self.table.setItem(i, 5, QTableWidgetItem(str(song.duration)))

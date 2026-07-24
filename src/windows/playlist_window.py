@@ -1,28 +1,29 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QAbstractItemView
-from PySide6.QtCore import Signal, Qt
+from PySide6.QtWidgets import QLabel, QPushButton, QTableWidget, QTableWidgetItem, QAbstractItemView
+from PySide6.QtCore import Signal
 from services import database
+from windows import window
 
-class Page(QWidget):
+class Page(window.Window):
     go_home = Signal()
     db = database.DB()
 
-    def __init__(self):
-        super().__init__()
-        self.layout = QVBoxLayout(self)
+    def __init__(self, index, navigator):
+        super().__init__(index, navigator)
 
-        btn_back = QPushButton("< Back")
-        btn_back.setMaximumSize(80, 30)
-        btn_back.clicked.connect(self.go_home)
+        self.title = QLabel("Playlist")
+        self.layout.addWidget(self.title)
 
-        top_row = QHBoxLayout()
-        top_row.addWidget(btn_back)
-        top_row.addStretch()
-        self.layout.addLayout(top_row)
+        self.createSongTable()
 
-        title = QLabel("Library Page")
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.layout.addWidget(title)
+    def init(self, playlist):
+        self.playlist = playlist
+        
+        self.title.setText(playlist.title) # Set title
 
+
+        #self.renderPlaylists()
+
+    def createSongTable(self):
         # Create playlist table
         table = QTableWidget()
         table.setRowCount(0) # Placeholder for real value
@@ -40,9 +41,6 @@ class Page(QWidget):
 
         self.layout.addWidget(table)
         self.table = table
-
-    def init(self):
-        self.renderPlaylists()
 
     def renderPlaylists(self):
         playlists = self.db.getPlaylists()
